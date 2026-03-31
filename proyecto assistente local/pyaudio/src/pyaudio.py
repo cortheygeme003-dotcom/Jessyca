@@ -1119,3 +1119,10 @@ else:
             """Private method."""
 
             return self._paMacCoreStreamInfo
+
+
+def get_verbose():
+    return pa.get_verbose()
+
+def set_verbose(v):
+    pa.set_verbose(v)

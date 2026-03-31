@@ -2,6 +2,8 @@
 import json
 from typing import Optional
 
+_VOSK_MODELS = {}
+
 def listen_google(lang: str = "es-ES", timeout: int = 5, phrase_time_limit: int = 6) -> Optional[str]:
     import speech_recognition as sr
     r = sr.Recognizer()
@@ -29,9 +31,11 @@ def listen_vosk(model_path: str, timeout: int = 6) -> Optional[str]:
         try:
             audio = r.listen(source, timeout=timeout, phrase_time_limit=timeout)
             data = audio.get_raw_data(convert_rate=16000, convert_width=2)
-            
-            # Cargar modelo y reconocer
-            model = Model(model_path)
+
+            # Cargar modelo y reconocer (con caché)
+            if model_path not in _VOSK_MODELS:
+                _VOSK_MODELS[model_path] = Model(model_path)
+            model = _VOSK_MODELS[model_path]
             rec = KaldiRecognizer(model, 16000)
             rec.AcceptWaveform(data)
             result = json.loads(rec.Result())

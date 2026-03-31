@@ -36,6 +36,12 @@ pa_get_version(PyObject *self, PyObject *args);
 static PyObject *
 pa_get_version_text(PyObject *self, PyObject *args);
 
+static PyObject *
+pa_get_verbose(PyObject *self, PyObject *args);
+
+static PyObject *
+pa_set_verbose(PyObject *self, PyObject *args);
+
 /* framework init */
 static PyObject *
 pa_initialize(PyObject *self, PyObject *args);

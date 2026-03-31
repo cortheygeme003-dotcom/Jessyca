@@ -200,6 +200,25 @@ paPrimingOutput   = pa.paPrimingOutput   #: Just priming, not playing yet
 # Convenience Functions
 ############################################################
 
+def get_verbose():
+    """
+    Returns the current verbosity level.
+
+    :rtype: integer
+    """
+
+    return pa.get_verbose()
+
+def set_verbose(verbose):
+    """
+    Sets the current verbosity level.
+
+    :param verbose: Verbosity level.
+    :rtype: None
+    """
+
+    return pa.set_verbose(verbose)
+
 def get_sample_size(format):
     """
     Returns the size (in bytes) for the specified

@@ -1,0 +1,10 @@
+portaudio/
+__pycache__/
+*.pyc
+*.pyo
+*.so
+build/
+fix_crlf_replace*.py
+test_crlf_replace*.py
+convert_ifdef_verbose.py
+fix_pyaudio_wrapper.py
